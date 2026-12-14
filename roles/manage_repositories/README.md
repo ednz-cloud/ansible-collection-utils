@@ -56,15 +56,15 @@ Each repository should be a dictionary with the following keys:<br>
 See the deb822 module documentation for more details.<br>
 Example:<br>
 - name: docker<br>
-uri: "https://download.docker.com/linux/{{ ansible_distribution|lower }}"<br>
-comments: "{{ ansible_distribution|lower }} docker repository"<br>
+uri: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}"<br>
+comments: "{{ ansible_facts['distribution'] | lower }} docker repository"<br>
 types:<br>
 - deb<br>
 suites:<br>
-- "{{ ansible_distribution_release }}"<br>
+- "{{ ansible_facts['distribution_release'] }}"<br>
 components:<br>
 - stable<br>
-signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/gpg"<br></td></tr>
+signed_by: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg"<br></td></tr>
 </table>
 <br>
 </details>
@@ -80,24 +80,24 @@ signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/g
 | [manage_repositories_default_repo](vars/debian.yml#L7)   | list | `[]` |    true  |  Default repository configuration for Debian distributions. |
 | [manage_repositories_default_repo.**0**](vars/debian.yml#L8)   | dict | `{}` |    None  |  None |
 | [manage_repositories_default_repo.0.**name**](vars/debian.yml#L8)   | str | `debian` |    None  |  None |
-| [manage_repositories_default_repo.0.**uri**](vars/debian.yml#L9)   | str | `{{ manage_repositories_main_repo_uri[ansible_distribution¦lower] }}` |    None  |  None |
+| [manage_repositories_default_repo.0.**uri**](vars/debian.yml#L9)   | str | `{{ manage_repositories_main_repo_uri[ansible_facts['distribution'] ¦ lower] }}` |    None  |  None |
 | [manage_repositories_default_repo.0.**comments**](vars/debian.yml#L10)   | str | `debian main repository` |    None  |  None |
 | [manage_repositories_default_repo.0.**types**](vars/debian.yml#L11)   | list | `[]` |    None  |  None |
 | [manage_repositories_default_repo.0.types.**0**](vars/debian.yml#L12)   | str | `deb` |    None  |  None |
 | [manage_repositories_default_repo.0.**suites**](vars/debian.yml#L13)   | list | `[]` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**0**](vars/debian.yml#L14)   | str | `{{ ansible_distribution_release }}` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**1**](vars/debian.yml#L15)   | str | `{{ ansible_distribution_release }}-updates` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**2**](vars/debian.yml#L16)   | str | `{{ ansible_distribution_release }}-backports` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**0**](vars/debian.yml#L14)   | str | `{{ ansible_facts['distribution_release'] }}` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**1**](vars/debian.yml#L15)   | str | `{{ ansible_facts['distribution_release'] }}-updates` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**2**](vars/debian.yml#L16)   | str | `{{ ansible_facts['distribution_release'] }}-backports` |    None  |  None |
 | [manage_repositories_default_repo.0.**components**](vars/debian.yml#L17)   | list | `[]` |    None  |  None |
 | [manage_repositories_default_repo.0.components.**0**](vars/debian.yml#L18)   | str | `main` |    None  |  None |
 | [manage_repositories_default_repo.**1**](vars/debian.yml#L19)   | dict | `{}` |    None  |  None |
 | [manage_repositories_default_repo.1.**name**](vars/debian.yml#L19)   | str | `debian-security` |    None  |  None |
-| [manage_repositories_default_repo.1.**uri**](vars/debian.yml#L20)   | str | `{{ manage_repositories_main_repo_uri[ansible_distribution¦lower] }}-security` |    None  |  None |
+| [manage_repositories_default_repo.1.**uri**](vars/debian.yml#L20)   | str | `{{ manage_repositories_main_repo_uri[ansible_facts['distribution'] ¦ lower] }}-security` |    None  |  None |
 | [manage_repositories_default_repo.1.**comments**](vars/debian.yml#L21)   | str | `debian main repository` |    None  |  None |
 | [manage_repositories_default_repo.1.**types**](vars/debian.yml#L22)   | list | `[]` |    None  |  None |
 | [manage_repositories_default_repo.1.types.**0**](vars/debian.yml#L23)   | str | `deb` |    None  |  None |
 | [manage_repositories_default_repo.1.**suites**](vars/debian.yml#L24)   | list | `[]` |    None  |  None |
-| [manage_repositories_default_repo.1.suites.**0**](vars/debian.yml#L25)   | str | `{{ ansible_distribution_release }}-security` |    None  |  None |
+| [manage_repositories_default_repo.1.suites.**0**](vars/debian.yml#L25)   | str | `{{ ansible_facts['distribution_release'] }}-security` |    None  |  None |
 | [manage_repositories_default_repo.1.**components**](vars/debian.yml#L26)   | list | `[]` |    None  |  None |
 | [manage_repositories_default_repo.1.components.**0**](vars/debian.yml#L27)   | str | `main` |    None  |  None |
 #### File: vars/main.yml
@@ -107,7 +107,7 @@ signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/g
 | [manage_repositories_sources_list_location](vars/main.yml#L7)   | str | `/etc/apt/sources.list` |    true  |  Location of the sources list file. |
 | [manage_repositories_repo_location](vars/main.yml#L12)   | str | `/etc/apt/sources.list.d` |    true  |  Location of the repository files. |
 | [manage_repositories_signing_keys_location](vars/main.yml#L17)   | str | `/usr/share/keyrings` |    true  |  Location of the signing keys. |
-| [manage_repositories_sources_list_message](vars/main.yml#L22)   | str | `# See /etc/apt/sources.list.d/{{ ansible_distribution¦lower }}.sources\n` |    true  |  Comment for the sources list file. |
+| [manage_repositories_sources_list_message](vars/main.yml#L22)   | str | `# See /etc/apt/sources.list.d/{{ ansible_facts['distribution'] ¦ lower }}.sources\n` |    true  |  Comment for the sources list file. |
 | [manage_repositories_required_packages](vars/main.yml#L27)   | list | `[]` |    true  |  Required packages for managing repositories. |
 | [manage_repositories_required_packages.**0**](vars/main.yml#L27)   | str | `python3-debian` |    true  |  Required packages for managing repositories. |
 #### File: vars/ubuntu.yml
@@ -117,15 +117,15 @@ signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/g
 | [manage_repositories_default_repo](vars/ubuntu.yml#L7)   | list | `[]` |    true  |  Default repository configuration for Ubuntu distributions. |
 | [manage_repositories_default_repo.**0**](vars/ubuntu.yml#L8)   | dict | `{}` |    None  |  None |
 | [manage_repositories_default_repo.0.**name**](vars/ubuntu.yml#L8)   | str | `ubuntu` |    None  |  None |
-| [manage_repositories_default_repo.0.**uri**](vars/ubuntu.yml#L9)   | str | `{{ manage_repositories_main_repo_uri[ansible_distribution¦lower] }}` |    None  |  None |
+| [manage_repositories_default_repo.0.**uri**](vars/ubuntu.yml#L9)   | str | `{{ manage_repositories_main_repo_uri[ansible_facts['distribution'] ¦ lower] }}` |    None  |  None |
 | [manage_repositories_default_repo.0.**comments**](vars/ubuntu.yml#L10)   | str | `ubuntu main repository` |    None  |  None |
 | [manage_repositories_default_repo.0.**types**](vars/ubuntu.yml#L11)   | list | `[]` |    None  |  None |
 | [manage_repositories_default_repo.0.types.**0**](vars/ubuntu.yml#L12)   | str | `deb` |    None  |  None |
 | [manage_repositories_default_repo.0.**suites**](vars/ubuntu.yml#L13)   | list | `[]` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**0**](vars/ubuntu.yml#L14)   | str | `{{ ansible_distribution_release }}` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**1**](vars/ubuntu.yml#L15)   | str | `{{ ansible_distribution_release }}-security` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**2**](vars/ubuntu.yml#L16)   | str | `{{ ansible_distribution_release }}-updates` |    None  |  None |
-| [manage_repositories_default_repo.0.suites.**3**](vars/ubuntu.yml#L17)   | str | `{{ ansible_distribution_release }}-backports` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**0**](vars/ubuntu.yml#L14)   | str | `{{ ansible_facts['distribution_release'] }}` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**1**](vars/ubuntu.yml#L15)   | str | `{{ ansible_facts['distribution_release'] }}-security` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**2**](vars/ubuntu.yml#L16)   | str | `{{ ansible_facts['distribution_release'] }}-updates` |    None  |  None |
+| [manage_repositories_default_repo.0.suites.**3**](vars/ubuntu.yml#L17)   | str | `{{ ansible_facts['distribution_release'] }}-backports` |    None  |  None |
 | [manage_repositories_default_repo.0.**components**](vars/ubuntu.yml#L18)   | list | `[]` |    None  |  None |
 | [manage_repositories_default_repo.0.components.**0**](vars/ubuntu.yml#L19)   | str | `main` |    None  |  None |
 | [manage_repositories_default_repo.0.components.**1**](vars/ubuntu.yml#L20)   | str | `restricted` |    None  |  None |
@@ -182,7 +182,7 @@ signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/g
 | APT Repo ¦ Set cache-update variable | ansible.builtin.set_fact | False |
 | APT Repo ¦ Load variables | ansible.builtin.include_vars | False |
 | APT Repo ¦ Import prerequisites.yml | ansible.builtin.include_tasks | False |
-| APT Repo ¦ Import main repositories for {{ ansible_distribution¦lower }} | ansible.builtin.include_tasks | True |
+| APT Repo ¦ Import main repositories for {{ ansible_facts['distribution'] ¦ lower }} | ansible.builtin.include_tasks | True |
 | APT Repo ¦ Import custom_repositories.yml | ansible.builtin.include_tasks | True |
 | APT Repo ¦ Update apt caches | ansible.builtin.apt | True |
 
@@ -196,7 +196,7 @@ signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/g
 | APT Repo ¦ Define sources.list new content | ansible.builtin.set_fact | False |
 | APT Repo ¦ Create file /etc/apt/sources.list | ansible.builtin.file | True |
 | APT Repo ¦ Replace content of /etc/apt/sources.list | ansible.builtin.replace | True |
-| APT Repo ¦ Configure main repositories into sources.list.d for {{ ansible_distribution¦lower }}  | ansible.builtin.deb822_repository | False |
+| APT Repo ¦ Configure main repositories into sources.list.d for {{ ansible_facts['distribution'] ¦ lower }}  | ansible.builtin.deb822_repository | False |
 | APT Repo ¦ Set cache-update variable | ansible.builtin.set_fact | True |
 
 #### File: tasks/prerequisites.yml
