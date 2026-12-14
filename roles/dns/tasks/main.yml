@@ -15,7 +15,7 @@
 - name: "Gather service facts"
   ansible.builtin.service_facts:
   when:
-    - (ansible_facts.services | default({})) == {}
+    - (ansible_facts['services'] | default({})) == {}
 
 - name: "Include tasks for resolver: {{ dns_resolver_mode }}"
   ansible.builtin.include_tasks: "{{ dns_resolver_mode }}.yml"

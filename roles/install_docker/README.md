@@ -102,7 +102,7 @@ Currently, the only supported shell is bash.<br></td></tr>
 | [install_docker_github_api](vars/main.yml#L73)   | str | `https://api.github.com/repos` |    false  |  GitHub API base URL |
 | [install_docker_github_url](vars/main.yml#L78)   | str | `https://github.com` |    false  |  GitHub base URL |
 | [install_docker_github_project](vars/main.yml#L83)   | str | `moby/moby` |    false  |  GitHub project for Docker |
-| [install_docker_repository_url](vars/main.yml#L88)   | str | `https://download.docker.com/linux/static/stable/{{ install_docker_architecture_map[ansible_architecture]¦default(ansible_architecture) }}` |    false  |  Docker release repository URL |
+| [install_docker_repository_url](vars/main.yml#L88)   | str | `https://download.docker.com/linux/static/stable/{{ install_docker_architecture_map[ansible_facts['architecture']] ¦ default(ansible_facts['architecture']) }}` |    false  |  Docker release repository URL |
 | [install_docker_compose_github_project](vars/main.yml#L93)   | str | `docker/compose` |    false  |  GitHub project for Docker Compose |
 <details>
 <summary><b>🖇️ Full Descriptions for vars in vars/main.yml</b></summary>

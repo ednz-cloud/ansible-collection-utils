@@ -73,8 +73,8 @@
         - name: "Verify service nginx"
           ansible.builtin.assert:
             that:
-              - ansible_facts.services['nginx.service'] is defined
-              - ansible_facts.services['nginx.service']['state'] == 'running'
+              - ansible_facts['services']['nginx.service'] is defined
+              - ansible_facts['services']['nginx.service']['state'] == 'running'
 
     - name: "Test: files in /opt/files"
       block:

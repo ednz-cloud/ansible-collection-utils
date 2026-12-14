@@ -77,10 +77,10 @@
               - stat_etc_systemd_system_nginx_container_service.stat.gr_name == 'root'
               - stat_etc_systemd_system_nginx_container_service.stat.mode == '0644'
               - (slurp_etc_systemd_system_nginx_container_service.content|b64decode) == nginx_expected_service_file
-              - ansible_facts.services['nginx_container.service'] is defined
-              - ansible_facts.services['nginx_container.service']['source'] == 'systemd'
-              - ansible_facts.services['nginx_container.service']['state'] == 'running'
-              - ansible_facts.services['nginx_container.service']['status'] == 'enabled'
+              - ansible_facts['services']['nginx_container.service'] is defined
+              - ansible_facts['services']['nginx_container.service']['source'] == 'systemd'
+              - ansible_facts['services']['nginx_container.service']['state'] == 'running'
+              - ansible_facts['services']['nginx_container.service']['status'] == 'enabled'
 
     - name: "Test: files in /opt/files"
       block:

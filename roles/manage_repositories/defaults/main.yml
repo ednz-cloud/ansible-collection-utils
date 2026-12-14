@@ -38,13 +38,13 @@ manage_repositories_enable_custom_repo: false
 # See the deb822 module documentation for more details.
 # Example:
 # - name: docker
-#   uri: "https://download.docker.com/linux/{{ ansible_distribution|lower }}"
-#   comments: "{{ ansible_distribution|lower }} docker repository"
+#   uri: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}"
+#   comments: "{{ ansible_facts['distribution'] | lower }} docker repository"
 #   types:
 #     - deb
 #   suites:
-#     - "{{ ansible_distribution_release }}"
+#     - "{{ ansible_facts['distribution_release'] }}"
 #   components:
 #     - stable
-#   signed_by: "https://download.docker.com/linux/{{ ansible_distribution|lower }}/gpg"
+#   signed_by: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg"
 manage_repositories_custom_repo: []

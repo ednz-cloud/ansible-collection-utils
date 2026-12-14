@@ -19,8 +19,8 @@
       ansible.builtin.set_fact:
         _podman_systemd_service_need_restart: true
       when:
-        - ansible_facts.services[podman_systemd_service_name~'.service'] is not defined or
-          ansible_facts.services[podman_systemd_service_name~'.service'].state != 'running'
+        - ansible_facts['services'][podman_systemd_service_name~'.service'] is not defined or
+          ansible_facts['services'][podman_systemd_service_name~'.service'].state != 'running'
 
     - name: "Reload systemd daemon"
       ansible.builtin.systemd:

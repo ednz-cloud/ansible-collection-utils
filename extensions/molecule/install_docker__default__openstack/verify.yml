@@ -72,10 +72,10 @@
               - _stat_etc_systemd_system_docker_service.stat.pw_name == 'root'
               - _stat_etc_systemd_system_docker_service.stat.gr_name == 'root'
               - _stat_etc_systemd_system_docker_service.stat.mode == '0644'
-              - ansible_facts.services['docker.service'] is defined
-              - ansible_facts.services['docker.service']['source'] == 'systemd'
-              - ansible_facts.services['docker.service']['state'] == 'running'
-              - ansible_facts.services['docker.service']['status'] == 'enabled'
+              - ansible_facts['services']['docker.service'] is defined
+              - ansible_facts['services']['docker.service']['source'] == 'systemd'
+              - ansible_facts['services']['docker.service']['state'] == 'running'
+              - ansible_facts['services']['docker.service']['status'] == 'enabled'
 
     - name: "Test | File /etc/docker/daemon.json"
       block:
@@ -150,4 +150,4 @@
         - name: "Verify | Package python3-docker"
           ansible.builtin.assert:
             that:
-              - ansible_facts.packages['python3-docker'] is not defined
+              - ansible_facts['packages']['python3-docker'] is not defined

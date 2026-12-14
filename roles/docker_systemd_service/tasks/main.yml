@@ -20,7 +20,7 @@
       ansible.builtin.set_fact:
         _docker_systemd_service_need_restart: true
       when:
-        - ansible_facts.services[docker_systemd_service_name~'.service'].state != 'running'
+        - ansible_facts['services'][docker_systemd_service_name~'.service'].state != 'running'
 
     - name: "Enable service: {{ docker_systemd_service_name }}"
       ansible.builtin.service:
